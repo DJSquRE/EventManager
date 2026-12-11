@@ -1,0 +1,220 @@
+
+@baseUrl = http://127.0.0.1:8000
+@email = test@example.com
+@password = 12345678
+
+### 1. Register Organization
+POST {{baseUrl}}/api/auth/register/
+Content-Type: application/json
+
+{
+    "name": "EventFlow Technologies",
+    "email": "{{email}}",
+    "password": "{{password}}"
+}
+
+### 2. Login
+POST {{baseUrl}}/api/auth/login/
+Content-Type: application/json
+
+{
+    "username": "{{email}}",
+    "password": "{{password}}"
+}
+
+### 3. Refresh Access Token
+POST {{baseUrl}}/api/auth/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzA5NDIzNiwiaWF0IjoxNzk3MDA3ODM2LCJqdGkiOiJkNGJkNzYyOGRhYzg0OWFjYWRlMWRhMzIwMzMyOGExMCIsInVzZXJfaWQiOiIxIn0.wXXcKtVMCbtjZqH6j7ewqG0buAvFaU3_1CfDmwYH4ik"
+}
+
+
+### Login first to obtain access token
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+    "username": "test@example.com",
+    "password": "TestPass123!"
+}
+
+### Create Event
+POST http://127.0.0.1:8000/api/events/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5MDk4LCJpYXQiOjE3OTcwMDg3OTgsImp0aSI6IjRhZjg5ZDZjMGJjMTQ4NDg4YzY3YTMyZjhhYzEyOTkzIiwidXNlcl9pZCI6IjEifQ._GuyI8V81_b0eWV0nmXrsrFP3UI18SBI5Z887NWEcy8
+
+{
+    "title": "Tech Conference 2027",
+    "description": "A technology conference for developers.",
+    "venue": "Dehradun",
+    "start_date": "2027-02-15T10:00:00+05:30",
+    "end_date": "2027-02-15T18:00:00+05:30"
+}
+
+### Get All My Events
+GET http://127.0.0.1:8000/api/events/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA4ODA1LCJpYXQiOjE3OTcwMDg1MDUsImp0aSI6ImViNDcyMTYxZDYwMjQ0MTc4ZDlmZWE0YWUzZTJjZDE4IiwidXNlcl9pZCI6IjEifQ.oEgykWEvoQyGLGnjTIKtWvl0s370WzGlVOCkp0XYgn8
+
+### Get Single Event
+GET http://127.0.0.1:8000/api/events/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA4ODA1LCJpYXQiOjE3OTcwMDg1MDUsImp0aSI6ImViNDcyMTYxZDYwMjQ0MTc4ZDlmZWE0YWUzZTJjZDE4IiwidXNlcl9pZCI6IjEifQ.oEgykWEvoQyGLGnjTIKtWvl0s370WzGlVOCkp0XYgn8
+
+### Update Event
+PATCH http://127.0.0.1:8000/api/events/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA4ODA1LCJpYXQiOjE3OTcwMDg1MDUsImp0aSI6ImViNDcyMTYxZDYwMjQ0MTc4ZDlmZWE0YWUzZTJjZDE4IiwidXNlcl9pZCI6IjEifQ.oEgykWEvoQyGLGnjTIKtWvl0s370WzGlVOCkp0XYgn8
+
+{
+    "title": "Tech Conference 2027 - Updated"
+}
+
+### Delete Event
+DELETE http://127.0.0.1:8000/api/events/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA4ODA1LCJpYXQiOjE3OTcwMDg1MDUsImp0aSI6ImViNDcyMTYxZDYwMjQ0MTc4ZDlmZWE0YWUzZTJjZDE4IiwidXNlcl9pZCI6IjEifQ.oEgykWEvoQyGLGnjTIKtWvl0s370WzGlVOCkp0XYgn8
+
+
+### 2. Login
+POST {{baseUrl}}/api/auth/login/
+Content-Type: application/json
+
+{
+    "username": "{{email}}",
+    "password": "{{password}}"
+}
+
+### Create Hero Section
+POST http://127.0.0.1:8000/api/sections/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5MDk4LCJpYXQiOjE3OTcwMDg3OTgsImp0aSI6IjRhZjg5ZDZjMGJjMTQ4NDg4YzY3YTMyZjhhYzEyOTkzIiwidXNlcl9pZCI6IjEifQ._GuyI8V81_b0eWV0nmXrsrFP3UI18SBI5Z887NWEcy8
+
+{
+    "event": 2,
+    "section_type": "hero",
+    "heading": "Welcome to Tech Conference 2027",
+    "content": {
+        "subtitle": "The future of technology starts here.",
+        "button_text": "Register Now",
+        "background_color": "#172554"
+    },
+    "position": 0,
+    "is_visible": true
+}
+
+### Create About Section
+POST http://127.0.0.1:8000/api/sections/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5MDk4LCJpYXQiOjE3OTcwMDg3OTgsImp0aSI6IjRhZjg5ZDZjMGJjMTQ4NDg4YzY3YTMyZjhhYzEyOTkzIiwidXNlcl9pZCI6IjEifQ._GuyI8V81_b0eWV0nmXrsrFP3UI18SBI5Z887NWEcy8
+
+{
+    "event": 2,
+    "section_type": "about",
+    "heading": "About The Event",
+    "content": {
+        "description": "Join developers and technology enthusiasts.",
+        "image": ""
+    },
+    "position": 1,
+    "is_visible": true
+}
+
+### Get All Sections
+GET http://127.0.0.1:8000/api/sections/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5MDk4LCJpYXQiOjE3OTcwMDg3OTgsImp0aSI6IjRhZjg5ZDZjMGJjMTQ4NDg4YzY3YTMyZjhhYzEyOTkzIiwidXNlcl9pZCI6IjEifQ._GuyI8V81_b0eWV0nmXrsrFP3UI18SBI5Z887NWEcy8
+
+### Update Section
+PATCH http://127.0.0.1:8000/api/sections/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5MDk4LCJpYXQiOjE3OTcwMDg3OTgsImp0aSI6IjRhZjg5ZDZjMGJjMTQ4NDg4YzY3YTMyZjhhYzEyOTkzIiwidXNlcl9pZCI6IjEifQ._GuyI8V81_b0eWV0nmXrsrFP3UI18SBI5Z887NWEcy8
+
+{
+    "heading": "Welcome to Our Conference"
+}
+
+### Reorder Section
+PATCH http://127.0.0.1:8000/api/sections/2/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5MDk4LCJpYXQiOjE3OTcwMDg3OTgsImp0aSI6IjRhZjg5ZDZjMGJjMTQ4NDg4YzY3YTMyZjhhYzEyOTkzIiwidXNlcl9pZCI6IjEifQ._GuyI8V81_b0eWV0nmXrsrFP3UI18SBI5Z887NWEcy8
+
+{
+    "position": 0
+}
+
+### Hide Section
+PATCH http://127.0.0.1:8000/api/sections/2/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5MDk4LCJpYXQiOjE3OTcwMDg3OTgsImp0aSI6IjRhZjg5ZDZjMGJjMTQ4NDg4YzY3YTMyZjhhYzEyOTkzIiwidXNlcl9pZCI6IjEifQ._GuyI8V81_b0eWV0nmXrsrFP3UI18SBI5Z887NWEcy8
+
+{
+    "is_visible": false
+}
+
+
+### Create Name Field
+POST http://127.0.0.1:8000/api/registration-fields/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5NjE4LCJpYXQiOjE3OTcwMDkzMTgsImp0aSI6IjkwNjQ5N2NmYWM3ZDRkZjk5N2NhYmYwZTliOGVmYTk5IiwidXNlcl9pZCI6IjEifQ.7tsd9PKxpULu9YFWEogwH00LK1mvezS9Kavkz0bm0Y4
+
+{
+    "event": 2,
+    "label": "Full Name",
+    "field_type": "text",
+    "placeholder": "Enter your full name",
+    "options": [],
+    "is_required": true,
+    "position": 0
+}
+
+### Create Email Field
+POST http://127.0.0.1:8000/api/registration-fields/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5NjE4LCJpYXQiOjE3OTcwMDkzMTgsImp0aSI6IjkwNjQ5N2NmYWM3ZDRkZjk5N2NhYmYwZTliOGVmYTk5IiwidXNlcl9pZCI6IjEifQ.7tsd9PKxpULu9YFWEogwH00LK1mvezS9Kavkz0bm0Y4
+
+{
+    "event": 2,
+    "label": "Email Address",
+    "field_type": "email",
+    "placeholder": "Enter your email",
+    "options": [],
+    "is_required": true,
+    "position": 1
+}
+
+### Create Dropdown Field
+POST http://127.0.0.1:8000/api/registration-fields/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5NjE4LCJpYXQiOjE3OTcwMDkzMTgsImp0aSI6IjkwNjQ5N2NmYWM3ZDRkZjk5N2NhYmYwZTliOGVmYTk5IiwidXNlcl9pZCI6IjEifQ.7tsd9PKxpULu9YFWEogwH00LK1mvezS9Kavkz0bm0Y4
+
+{
+    "event": 2,
+    "label": "Department",
+    "field_type": "dropdown",
+    "placeholder": "Select your department",
+    "options": [
+        "Computer Science",
+        "Mechanical",
+        "Electrical",
+        "Civil"
+    ],
+    "is_required": true,
+    "position": 2
+}
+
+### Get All Registration Fields
+GET http://127.0.0.1:8000/api/registration-fields/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5NjE4LCJpYXQiOjE3OTcwMDkzMTgsImp0aSI6IjkwNjQ5N2NmYWM3ZDRkZjk5N2NhYmYwZTliOGVmYTk5IiwidXNlcl9pZCI6IjEifQ.7tsd9PKxpULu9YFWEogwH00LK1mvezS9Kavkz0bm0Y4
+
+### Update Field
+PATCH http://127.0.0.1:8000/api/registration-fields/2/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5NjE4LCJpYXQiOjE3OTcwMDkzMTgsImp0aSI6IjkwNjQ5N2NmYWM3ZDRkZjk5N2NhYmYwZTliOGVmYTk5IiwidXNlcl9pZCI6IjEifQ.7tsd9PKxpULu9YFWEogwH00LK1mvezS9Kavkz0bm0Y4
+
+{
+    "is_required": false
+}
+
+### Delete Field
+DELETE http://127.0.0.1:8000/api/registration-fields/2/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDA5NjE4LCJpYXQiOjE3OTcwMDkzMTgsImp0aSI6IjkwNjQ5N2NmYWM3ZDRkZjk5N2NhYmYwZTliOGVmYTk5IiwidXNlcl9pZCI6IjEifQ.7tsd9PKxpULu9YFWEogwH00LK1mvezS9Kavkz0bm0Y4
+
